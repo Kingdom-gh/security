@@ -1,4 +1,9 @@
 package com.security.dto;
 
-public class RegisterRequest {
-}
+import jakarta.validation.constraints.Size;
+
+public record RegisterRequest(
+    @Size(min = 5, max = 20) String username,
+    String password,
+    String role
+){}

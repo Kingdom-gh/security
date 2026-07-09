@@ -8,35 +8,29 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 
-@JsonIgnoreProperties(ignoreUnknown = true)
-public class AppUser implements UserDetails {
+public class MyUserDetails implements UserDetails {
 
-    private String username;
+    private User user;
 
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
-    private String password;
-
-    public AppUser() {
-    }
-
-    public AppUser(String username, String password) {
-        this.username = username;
-        this.password = password;
+    public MyUserDetails(User user) {
+        this.user = user;
     }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        return List.of(
+                (GrantedAuthority) () -> user.getRole()
+        );
     }
 
     @Override
     public String getPassword() {
-        return password;
+        return user.getPassword();
     }
 
     @Override
     public String getUsername() {
-        return username;
+        return user.getUsername();
     }
 
     @Override
@@ -60,10 +54,10 @@ public class AppUser implements UserDetails {
     }
 
     public void setUsername(String username) {
-        this.username = username;
+        user.setUsername(username);
     }
 
     public void setPassword(String password) {
-        this.password = password;
+        user.setPassword(password);
     }
 }
